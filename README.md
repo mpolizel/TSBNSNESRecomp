@@ -85,6 +85,10 @@ reopens the setup window: press **Generate & rebuild**. Nothing is deleted;
 `keybinds.ini`) and `rom.cfg` are kept. Untick the box to turn the check off
 (saved in `update.ini`).
 
+The prompt shows what changed in the new version (its release notes) and
+offers **Update now**, **Skip this version** and **Later**. A skipped
+version is not offered again (it is saved in `update.ini`); the next one is.
+
 **Your saves are never lost or broken by an update.** In-game saves and save
 states made by any release keep working in every later one. Before installing,
 the updater copies `build\saves\` to `save-backups\<date>_before_<version>\`
@@ -135,6 +139,7 @@ git -C snesrecomp apply ../patches/snesrecomp-timing-frame-pacing.patch
 git -C snesrecomp apply ../patches/snesrecomp-v10-savestates.patch
 git -C snesrecomp apply ../patches/snesrecomp-x-rewind-hotkey.patch
 git -C snesrecomp apply ../patches/snesrecomp-x-rom-gate.patch
+git -C snesrecomp apply ../patches/snesrecomp-z-path-brackets.patch
 git -C recomp-ui apply ../patches/recomp-ui-host-toggle.patch
 ```
 
