@@ -171,5 +171,38 @@ target_include_directories(TheSimpsonsBartsNightmareSNESRecomp PRIVATE
     ${SNESRECOMP_ROOT}/host
     ${RECOMP_UI_ROOT}/src)
 
+# Windows: the SNES-style menu (menu/), the program a player sees first. It is
+# built with the setup program and shipped in snesmenu/ -- the player's own
+# rebuild compiles the game only. src/main.c opens it; the launcher above stays
+# reachable from it (SYSTEM > CLASSIC LAUNCHER), from --launcher and from
+# RecompLauncher, and is what opens when snesmenu/ is missing.
+if(WIN32 AND SNESRECOMP_SETUP_HOST)
+    add_executable(TSBNMenu WIN32
+        menu/menu.c
+        menu/stubs.c
+        ${SNESRECOMP_ROOT}/runner/src/crc32.c)
+    set(_menu_rc "${CMAKE_CURRENT_BINARY_DIR}/TSBNMenu.rc")
+    file(WRITE "${_menu_rc}.in"
+        "1 ICON \"${CMAKE_SOURCE_DIR}/assets/windows/recomp.ico\"\n"
+        "1 24 \"${SNESRECOMP_ROOT}/runner/windows/snesrecomp_utf8.manifest\"\n")
+    configure_file("${_menu_rc}.in" "${_menu_rc}" COPYONLY)
+    target_sources(TSBNMenu PRIVATE "${_menu_rc}")
+    target_include_directories(TSBNMenu PRIVATE
+        ${CMAKE_SOURCE_DIR}/menu
+        ${CMAKE_SOURCE_DIR}/src
+        ${SNESRECOMP_ROOT}/runner/src
+        ${RECOMP_UI_ROOT}/src)
+    target_compile_definitions(TSBNMenu PRIVATE GAME_TSBN RECOMP_LAUNCHER _CRT_SECURE_NO_WARNINGS)
+    snesrecomp_target_sdl(TSBNMenu)
+    if(MSVC)
+        target_compile_options(TSBNMenu PRIVATE /utf-8)
+        # The manifest above is the whole manifest; the linker must not add one.
+        target_link_options(TSBNMenu PRIVATE /MANIFEST:NO /ENTRY:mainCRTStartup)
+    endif()
+    set_target_properties(TSBNMenu PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/snesmenu")
+    add_dependencies(TheSimpsonsBartsNightmareSNESRecomp TSBNMenu)
+endif()
+
 # Netplay is not built into this target.
 # No multitap: two seats, one controller per port.
