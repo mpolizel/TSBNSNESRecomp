@@ -162,7 +162,7 @@ static const GameDef g_game = {
 #elif defined(GAME_TSBN)
 static const GameDef g_game = {
     "THE SIMPSONS", "BART'S NIGHTMARE", "BART'S NIGHTMARE", "The Simpsons: Bart's Nightmare Recomp",
-    "TheSimpsonsBartsNightmareSNESRecomp.exe", "mpolizel/TSBNSNESRecomp", "0.1.10", 0xed1c03c2u,
+    "TheSimpsonsBartsNightmareSNESRecomp.exe", "mpolizel/TSBNSNESRecomp", "0.1.11", 0xed1c03c2u,
     1, NULL, "ONE PLAYER GAME.", NULL,
     NULL, NULL, NULL, NULL, 0, NULL, NULL,
     {240, 200, 48}, {144, 112, 16}, {104, 72, 136},
