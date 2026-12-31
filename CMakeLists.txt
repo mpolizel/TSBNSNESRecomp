@@ -40,6 +40,7 @@ add_executable(TheSimpsonsBartsNightmareSNESRecomp
     ${SNESRECOMP_RUNNER_SOURCES}
     src/main.c
     src/tsbn_update.c
+    src/tsbn_achievements.c
     src/host_contract.c
     src/game_rtl.c
     src/gen_stubs.c
@@ -92,6 +93,10 @@ target_compile_definitions(TheSimpsonsBartsNightmareSNESRecomp PRIVATE
     SNES_GAME_TITLE="The Simpsons - Barts Nightmare"
 )
 snesrecomp_target_sdl(TheSimpsonsBartsNightmareSNESRecomp)
+
+# Recomp Achievements (RecompLauncher), src/tsbn_achievements.c.
+add_subdirectory("${CMAKE_SOURCE_DIR}/ext/rl-achievements/sdk" "${CMAKE_BINARY_DIR}/rl_achievements" EXCLUDE_FROM_ALL)
+target_link_libraries(TheSimpsonsBartsNightmareSNESRecomp PRIVATE rl_achievements)
 
 # The desktop host: launcher flow, ROM resolution, config.ini + [KeyMap],
 # window + SDL/OpenGL presenters, audio, gamepads, the save-state browser and

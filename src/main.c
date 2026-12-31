@@ -44,6 +44,7 @@
 
 #include "config.h"
 #include "tsbn_update.h"
+#include "tsbn_achievements.h"
 #include <string.h>
 
 #ifdef RECOMP_LAUNCHER
@@ -177,6 +178,9 @@ static void TsbnAfterConfig(void)
     TsbnUpdateCheckOnStart(SNES_GAME_VERSION);
 }
 
+static void TsbnRomLoaded(const uint8_t *rom, size_t size) { (void)rom; (void)size; TsbnAchStart(); }
+static void TsbnAfterFrame(const SnesDesktopHostFrameStats *stats) { (void)stats; TsbnAchFrame(); }
+
 static const SnesDesktopHostGame kGameHost = {
     .display_name        = "The Simpsons: Bart's Nightmare",
     .window_title        = "The Simpsons: Bart's Nightmare",
@@ -190,6 +194,9 @@ static const SnesDesktopHostGame kGameHost = {
     .num_players         = 1,
     .shader_supported    = 1,
     .after_config        = TsbnAfterConfig,
+    .on_rom_loaded       = TsbnRomLoaded,
+    .after_run_frame     = TsbnAfterFrame,
+    .on_shutdown         = TsbnAchStop,
 #ifdef RECOMP_LAUNCHER
     .configure_launcher  = TsbnConfigureLauncher,
 #endif
